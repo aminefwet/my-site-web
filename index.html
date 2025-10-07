@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechLearn Hub - Beginner Tutorials & Courses</title>
+    <style>
+        :root {
+            --primary-color: #4A90E2;
+            --secondary-color: #7B68EE;
+            --accent-color: #FF6B6B;
+            --text-dark: #2C3E50;
+            --text-light: #7F8C8D;
+            --bg-light: #F8F9FA;
+            --bg-white: #FFFFFF;
+            --shadow: 0 2px 10px rgba(0,0,0,0.1);
+            --shadow-hover: 0 5px 20px rgba(0,0,0,0.15);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--bg-white);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before {
+            content: "📚";
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Homepage Styles */
+        #homepage {
+            display: block;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .category-card {
+            background: var(--bg-white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .category-card p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .category-link {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: var(--transition);
+            align-self: flex-start;
+        }
+
+        .category-link:hover {
+            background: #3A7BC8;
+        }
+
+        /* Category Page Styles */
+        .category-header {
+            text-align: center;
+            padding: 2rem 0;
+            border-bottom: 1px solid #E0E0E0;
+            margin-bottom: 2rem;
+        }
+
+        .category-header h1 {
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .category-intro {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            text-align: center;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .tutorials-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .tutorial-card {
+            background: var(--bg-white);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .tutorial-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .tutorial-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            color: var(--primary-color);
+        }
+
+        .tutorial-card p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .tutorial-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .tutorial-difficulty {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--bg-light);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        .tutorial-duration {
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: var(--transition);
+            margin-bottom: 2rem;
+        }
+
+        .back-button:hover {
+            background: #E0E0E0;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 1rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--bg-white);
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: center;
+                padding-top: 2rem;
+                transition: var(--transition);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tutorials-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <nav>
+            <a href="#" class="logo" onclick="showHomePage()">TechLearn Hub</a>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showHomePage()">Home</a></li>
+                <li><a href="#" onclick="showContactPage()">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Homepage -->
+            <div id="homepage" class="page active">
+                <div class="hero">
+                    <h1>Beginner Technology Tutorials & Courses</h1>
+                    <p>Start your learning journey with our beginner-friendly tutorials in programming, web development, design, and more.</p>
+                </div>
+
+                <div class="categories-grid">
+                    <!-- Programming -->
+                    <div class="category-card" onclick="showCategoryPage('programming')">
+                        <div class="category-icon">💻</div>
+                        <h3>Programming</h3>
+                        <p>Step-by-step coding tutorials for beginners in Python, JavaScript, and C#.</p>
+                        <a href="#" class="category-link">View Tutorials</a>
+                    </div>
+
+                    <!-- Web Development -->
+                    <div class="category-card" onclick="showCategoryPage('web-development')">
+                        <div class="category-icon">🌐</div>
+                        <h3>Web Development</h3>
+                        <p>HTML, CSS, and JavaScript tutorials for building modern websites.</p>
+                        <a href="#" class="category-link">View Tutorials</a>
+                    </div>
+
+                    <!-- Mobile Apps -->
+                    <div class="category-card" onclick="showCategoryPage('mobile-apps')">
+                        <div class="category-icon">📱</div>
+                        <h3>Mobile Apps</h3>
+                        <p>Android and Flutter basics for creating simple mobile applications.</p>
+                        <a href="#" class="category-link">View Tutorials</a>
+                    </div>
+
+                    <!-- UI/UX Design -->
+                    <div class="category-card" onclick="showCategoryPage('ui-ux-design')">
+                        <div class="category-icon">🎨</div>
+                        <h3>UI/UX Design</h3>
+                        <p>Figma design tutorials and user-friendly interface creation tips.</p>
+                        <a href="#" class="category-link">View Tutorials</a>
+                    </div>
+
+                    <!-- Graphic Design -->
+                    <div class="category-card" onclick="showCategoryPage('graphic-design')">
+                        <div class="category-icon">🖼️</div>
+                        <h3>Graphic Design</h3>
+                        <p>Canva and Photoshop beginner tutorials for social media and branding.</p>
+                        <a href="#" class="category-link">View Tutorials</a>
+                    </div>
+
+                    <!-- Data Science & Excel -->
+                    <div class="category-card" onclick="showCategoryPage('data-science')">
+                        <div class="category-icon">📊</div>
+                        <h3>Data Science & Excel</h3>
+                        <p>Data analysis, charts, and Python basics for working with data.</p>
+                        <a href="#" class="category-link">View Tutorials</a>
+                    </div>
+
+                    <!-- Machine Learning -->
+                    <div class="category-card" onclick="showCategoryPage('machine-learning')">
+                        <div class="category-icon">🤖</div>
+                        <h3>Machine Learning</h3>
+                        <p>Introduction to AI, simple models, and practical examples.</p>
+                        <a href="#" class="category-link">View Tutorials</a>
+                    </div>
+
+                    <!-- Cybersecurity -->
+                    <div class="category-card" onclick="showCategoryPage('cybersecurity')">
+                        <div class="category-icon">🔒</div>
+                        <h3>Cybersecurity</h3>
+                        <p>Internet safety, password protection, and basic security tips.</p>
+                        <a href="#" class="category-link">View Tutorials</a>
+                    </div>
+
+                    <!-- Cloud & DevOps -->
+                    <div class="category-card" onclick="showCategoryPage('cloud-devops')">
+                        <div class="category-icon">☁️</div>
+                        <h3>Cloud & DevOps</h3>
+                        <p>Introduction to Git, hosting, and deployment basics.</p>
+                        <a href="#" class="category-link">View Tutorials</a>
+                    </div>
+
+                    <!-- Game Development -->
+                    <div class="category-card" onclick="showCategoryPage('game-development')">
+                        <div class="category-icon">🎮</div>
+                        <h3>Game Development</h3>
+                        <p>Creating small games using Unity or Godot engines.</p>
+                        <a href="#" class="category-link">View Tutorials</a>
+                    </div>
+
+                    <!-- Electronics & Arduino -->
+                    <div class="category-card" onclick="showCategoryPage('electronics-arduino')">
+                        <div class="category-icon">🔌</div>
+                        <h3>Electronics & Arduino</h3>
+                        <p>Basic circuits, sensors, and beginner electronics projects.</p>
+                        <a href="#" class="category-link">View Tutorials</a>
+                    </div>
+
+                    <!-- Digital Marketing & SEO -->
+                    <div class="category-card" onclick="showCategoryPage('digital-marketing')">
+                        <div class="category-icon">📈</div>
+                        <h3>Digital Marketing & SEO</h3>
+                        <p>Promote websites and learn search engine optimization.</p>
+                        <a href="#" class="category-link">View Tutorials</a>
+                    </div>
+
+                    <!-- Computer Basics & Productivity -->
+                    <div class="category-card" onclick="showCategoryPage('computer-basics')">
+                        <div class="category-icon">💼</div>
+                        <h3>Computer Basics & Productivity</h3>
+                        <p>File management and useful tools for everyday computing.</p>
+                        <a href="#" class="category-link">View Tutorials</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Pages -->
+            <!-- Programming Category -->
+            <div id="programming" class="page">
+                <a href="#" class="back-button" onclick="showHomePage()">← Back to Home</a>
+                <div class="category-header">
+                    <h1>Programming Tutorials</h1>
+                </div>
+                <div class="category-intro">
+                    <p>Learn programming from scratch with our step-by-step tutorials. We cover the fundamentals of popular programming languages like Python, JavaScript, and C#, with practical examples and exercises to help you build your coding skills.</p>
+                </div>
+                <div class="tutorials-list">
+                    <div class="tutorial-card">
+                        <h3>Python Basics for Absolute Beginners</h3>
+                        <p>Learn Python syntax, variables, data types, and control structures with hands-on examples.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">45 min</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>JavaScript Fundamentals</h3>
+                        <p>Master the basics of JavaScript including variables, functions, and DOM manipulation.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1 hour</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Introduction to C# Programming</h3>
+                        <p>Get started with C# programming language, object-oriented concepts, and .NET framework.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1.5 hours</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Building Your First Python Application</h3>
+                        <p>Apply your Python knowledge to build a simple command-line application from scratch.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Intermediate</span>
+                            <span class="tutorial-duration">2 hours</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>JavaScript Functions and Scope</h3>
+                        <p>Deep dive into JavaScript functions, scope, closures, and advanced concepts.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Intermediate</span>
+                            <span class="tutorial-duration">1.5 hours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Web Development Category -->
+            <div id="web-development" class="page">
+                <a href="#" class="back-button" onclick="showHomePage()">← Back to Home</a>
+                <div class="category-header">
+                    <h1>Web Development Tutorials</h1>
+                </div>
+                <div class="category-intro">
+                    <p>Create beautiful and functional websites with our web development tutorials. Learn HTML for structure, CSS for styling, and JavaScript for interactivity. Perfect for beginners who want to build their first website.</p>
+                </div>
+                <div class="tutorials-list">
+                    <div class="tutorial-card">
+                        <h3>HTML5 Essentials</h3>
+                        <p>Learn the fundamentals of HTML5, including tags, attributes, and semantic markup.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">45 min</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>CSS Styling and Layouts</h3>
+                        <p>Master CSS styling, selectors, box model, and modern layout techniques like Flexbox and Grid.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1 hour</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>JavaScript for Web Interactivity</h3>
+                        <p>Add interactivity to your websites with JavaScript, DOM manipulation, and event handling.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1.5 hours</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Responsive Web Design</h3>
+                        <p>Create websites that look great on all devices with responsive design techniques.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Intermediate</span>
+                            <span class="tutorial-duration">1.5 hours</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Building a Complete Website Project</h3>
+                        <p>Apply your HTML, CSS, and JavaScript skills to build a complete website from scratch.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Intermediate</span>
+                            <span class="tutorial-duration">3 hours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Apps Category -->
+            <div id="mobile-apps" class="page">
+                <a href="#" class="back-button" onclick="showHomePage()">← Back to Home</a>
+                <div class="category-header">
+                    <h1>Mobile Apps Tutorials</h1>
+                </div>
+                <div class="category-intro">
+                    <p>Learn to create mobile applications for Android and iOS platforms. Our tutorials cover Android development basics and Flutter framework for cross-platform app development, perfect for beginners.</p>
+                </div>
+                <div class="tutorials-list">
+                    <div class="tutorial-card">
+                        <h3>Android Development Basics</h3>
+                        <p>Introduction to Android Studio, Java/Kotlin, and building your first Android app.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1.5 hours</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Flutter Fundamentals</h3>
+                        <p>Learn Flutter framework, Dart programming, and building cross-platform mobile apps.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">2 hours</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Mobile App UI Design</h3>
+                        <p>Create beautiful and intuitive user interfaces for mobile applications.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1 hour</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Working with APIs in Mobile Apps</h3>
+                        <p>Learn to connect your mobile apps to web services and work with REST APIs.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Intermediate</span>
+                            <span class="tutorial-duration">1.5 hours</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Building a Simple To-Do App</h3>
+                        <p>Create a complete to-do list application with Flutter and learn state management.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Intermediate</span>
+                            <span class="tutorial-duration">2.5 hours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- UI/UX Design Category -->
+            <div id="ui-ux-design" class="page">
+                <a href="#" class="back-button" onclick="showHomePage()">← Back to Home</a>
+                <div class="category-header">
+                    <h1>UI/UX Design Tutorials</h1>
+                </div>
+                <div class="category-intro">
+                    <p>Master the principles of user interface and user experience design with our Figma tutorials. Learn to create intuitive, user-friendly interfaces that provide excellent user experiences.</p>
+                </div>
+                <div class="tutorials-list">
+                    <div class="tutorial-card">
+                        <h3>Figma Basics for Beginners</h3>
+                        <p>Learn the Figma interface, tools, and creating your first design project.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1 hour</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>UI Design Principles</h3>
+                        <p>Understand the fundamental principles of creating effective user interfaces.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1.5 hours</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>UX Research Methods</h3>
+                        <p>Learn user research techniques to inform your design decisions.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1 hour</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Creating Interactive Prototypes</h3>
+                        <p>Build interactive prototypes in Figma to demonstrate user flows and interactions.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Intermediate</span>
+                            <span class="tutorial-duration">1.5 hours</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Designing a Mobile App UI</h3>
+                        <p>Apply your UI/UX skills to design a complete mobile application interface.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Intermediate</span>
+                            <span class="tutorial-duration">2 hours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Graphic Design Category -->
+            <div id="graphic-design" class="page">
+                <a href="#" class="back-button" onclick="showHomePage()">← Back to Home</a>
+                <div class="category-header">
+                    <h1>Graphic Design Tutorials</h1>
+                </div>
+                <div class="category-intro">
+                    <p>Create stunning graphics for social media, branding, and more with our beginner-friendly tutorials. Learn Canva for quick designs and Photoshop for more advanced graphic editing.</p>
+                </div>
+                <div class="tutorials-list">
+                    <div class="tutorial-card">
+                        <h3>Canva for Beginners</h3>
+                        <p>Learn to use Canva's interface and create beautiful designs with templates.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">45 min</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Photoshop Essentials</h3>
+                        <p>Master Photoshop basics including layers, selections, and basic photo editing.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1.5 hours</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Social Media Graphics</h3>
+                        <p>Create eye-catching graphics for various social media platforms.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1 hour</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Brand Identity Design</h3>
+                        <p>Learn to create logos and brand identity elements for businesses.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Intermediate</span>
+                            <span class="tutorial-duration">2 hours</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Photo Manipulation Techniques</h3>
+                        <p>Advanced Photoshop techniques for creative photo manipulation.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Intermediate</span>
+                            <span class="tutorial-duration">1.5 hours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Science & Excel Category -->
+            <div id="data-science" class="page">
+                <a href="#" class="back-button" onclick="showHomePage()">← Back to Home</a>
+                <div class="category-header">
+                    <h1>Data Science & Excel Tutorials</h1>
+                </div>
+                <div class="category-intro">
+                    <p>Learn to work with data using Excel and Python. Our tutorials cover data analysis, visualization, and basic statistical concepts to help you make data-driven decisions.</p>
+                </div>
+                <div class="tutorials-list">
+                    <div class="tutorial-card">
+                        <h3>Excel Basics for Data Analysis</h3>
+                        <p>Learn Excel fundamentals, formulas, and basic data analysis techniques.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1 hour</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Creating Charts and Graphs</h3>
+                        <p>Visualize your data with effective charts and graphs in Excel.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">45 min</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Python for Data Analysis</h3>
+                        <p>Introduction to Python libraries like Pandas and NumPy for data manipulation.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1.5 hours</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Data Cleaning Techniques</h3>
+                        <p>Learn to clean and prepare messy data for analysis using Excel and Python.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Intermediate</span>
+                            <span class="tutorial-duration">1.5 hours</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Introduction to Data Visualization</h3>
+                        <p>Create compelling visualizations with Python libraries like Matplotlib and Seaborn.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Intermediate</span>
+                            <span class="tutorial-duration">2 hours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Machine Learning Category -->
+            <div id="machine-learning" class="page">
+                <a href="#" class="back-button" onclick="showHomePage()">← Back to Home</a>
+                <div class="category-header">
+                    <h1>Machine Learning Tutorials</h1>
+                </div>
+                <div class="category-intro">
+                    <p>Discover the fascinating world of artificial intelligence and machine learning. Our beginner-friendly tutorials introduce you to ML concepts, algorithms, and practical applications.</p>
+                </div>
+                <div class="tutorials-list">
+                    <div class="tutorial-card">
+                        <h3>Introduction to Machine Learning</h3>
+                        <p>Understand what machine learning is, types of ML, and basic terminology.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1 hour</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Supervised Learning Basics</h3>
+                        <p>Learn about supervised learning algorithms like linear regression and decision trees.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1.5 hours</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Unsupervised Learning Fundamentals</h3>
+                        <p>Explore clustering algorithms and dimensionality reduction techniques.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1.5 hours</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Building Your First ML Model</h3>
+                        <p>Create a simple machine learning model using Python and scikit-learn.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Intermediate</span>
+                            <span class="tutorial-duration">2 hours</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Practical ML Applications</h3>
+                        <p>Explore real-world applications of machine learning in various industries.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Intermediate</span>
+                            <span class="tutorial-duration">1.5 hours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cybersecurity Category -->
+            <div id="cybersecurity" class="page">
+                <a href="#" class="back-button" onclick="showHomePage()">← Back to Home</a>
+                <div class="category-header">
+                    <h1>Cybersecurity Tutorials</h1>
+                </div>
+                <div class="category-intro">
+                    <p>Protect yourself and your data online with our cybersecurity tutorials. Learn about internet safety, password management, and basic security practices every beginner should know.</p>
+                </div>
+                <div class="tutorials-list">
+                    <div class="tutorial-card">
+                        <h3>Internet Safety Basics</h3>
+                        <p>Learn essential practices for staying safe online and protecting your personal information.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">45 min</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Password Management Best Practices</h3>
+                        <p>Create strong passwords and learn about password managers for enhanced security.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">45 min</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Recognizing Phishing Attacks</h3>
+                        <p>Identify and avoid phishing scams and other social engineering attacks.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1 hour</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Securing Your Home Network</h3>
+                        <p>Learn to secure your Wi-Fi network and connected devices at home.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Intermediate</span>
+                            <span class="tutorial-duration">1 hour</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Introduction to Encryption</h3>
+                        <p>Understand basic encryption concepts and how they protect your data.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Intermediate</span>
+                            <span class="tutorial-duration">1.5 hours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cloud & DevOps Category -->
+            <div id="cloud-devops" class="page">
+                <a href="#" class="back-button" onclick="showHomePage()">← Back to Home</a>
+                <div class="category-header">
+                    <h1>Cloud & DevOps Tutorials</h1>
+                </div>
+                <div class="category-intro">
+                    <p>Learn the fundamentals of cloud computing and DevOps practices. Our tutorials cover Git for version control, cloud platforms, and deployment basics for modern software development.</p>
+                </div>
+                <div class="tutorials-list">
+                    <div class="tutorial-card">
+                        <h3>Git Version Control Basics</h3>
+                        <p>Learn to use Git for tracking changes in your code and collaborating with others.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1 hour</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Introduction to Cloud Computing</h3>
+                        <p>Understand cloud concepts, service models, and major cloud providers.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1 hour</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Web Hosting Basics</h3>
+                        <p>Learn about web hosting options and how to deploy your first website.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1.5 hours</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Continuous Integration Fundamentals</h3>
+                        <p>Introduction to CI/CD concepts and basic automation workflows.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Intermediate</span>
+                            <span class="tutorial-duration">1.5 hours</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Deploying with GitHub Actions</h3>
+                        <p>Learn to automate your deployment process using GitHub Actions.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Intermediate</span>
+                            <span class="tutorial-duration">2 hours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Development Category -->
+            <div id="game-development" class="page">
+                <a href="#" class="back-button" onclick="showHomePage()">← Back to Home</a>
+                <div class="category-header">
+                    <h1>Game Development Tutorials</h1>
+                </div>
+                <div class="category-intro">
+                    <p>Start creating your own games with our beginner-friendly game development tutorials. Learn to use popular game engines like Unity and Godot to bring your game ideas to life.</p>
+                </div>
+                <div class="tutorials-list">
+                    <div class="tutorial-card">
+                        <h3>Unity Engine Basics</h3>
+                        <p>Learn the Unity interface, game objects, and creating your first simple game.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1.5 hours</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Godot Engine Fundamentals</h3>
+                        <p>Introduction to Godot engine, nodes, scenes, and scripting with GDScript.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1.5 hours</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Game Physics and Collisions</h3>
+                        <p>Implement physics and collision detection in your games.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1 hour</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Creating 2D Platformer Mechanics</h3>
+                        <p>Build player movement, jumping, and platforming mechanics for a 2D game.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Intermediate</span>
+                            <span class="tutorial-duration">2 hours</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Simple AI for Games</h3>
+                        <p>Implement basic AI behaviors for enemies and NPCs in your games.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Intermediate</span>
+                            <span class="tutorial-duration">2 hours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Electronics & Arduino Category -->
+            <div id="electronics-arduino" class="page">
+                <a href="#" class="back-button" onclick="showHomePage()">← Back to Home</a>
+                <div class="category-header">
+                    <h1>Electronics & Arduino Tutorials</h1>
+                </div>
+                <div class="category-intro">
+                    <p>Dive into the world of electronics with our Arduino tutorials. Learn basic circuits, sensors, and programming to create your own electronic projects from scratch.</p>
+                </div>
+                <div class="tutorials-list">
+                    <div class="tutorial-card">
+                        <h3>Arduino Basics for Beginners</h3>
+                        <p>Set up your Arduino board and write your first program to blink an LED.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1 hour</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Basic Electronic Components</h3>
+                        <p>Learn about resistors, capacitors, LEDs, and other fundamental components.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1 hour</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Working with Sensors</h3>
+                        <p>Connect various sensors to Arduino and read data from the environment.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1.5 hours</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Building a Weather Station</h3>
+                        <p>Create a simple weather station using Arduino and temperature/humidity sensors.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Intermediate</span>
+                            <span class="tutorial-duration">2 hours</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Motor Control with Arduino</h3>
+                        <p>Learn to control DC motors and servos for robotics projects.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Intermediate</span>
+                            <span class="tutorial-duration">1.5 hours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Digital Marketing & SEO Category -->
+            <div id="digital-marketing" class="page">
+                <a href="#" class="back-button" onclick="showHomePage()">← Back to Home</a>
+                <div class="category-header">
+                    <h1>Digital Marketing & SEO Tutorials</h1>
+                </div>
+                <div class="category-intro">
+                    <p>Learn to promote websites and improve their visibility in search engines. Our digital marketing and SEO tutorials cover essential strategies for online success.</p>
+                </div>
+                <div class="tutorials-list">
+                    <div class="tutorial-card">
+                        <h3>Digital Marketing Fundamentals</h3>
+                        <p>Understand the core concepts of digital marketing and online promotion.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1 hour</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>SEO Basics for Beginners</h3>
+                        <p>Learn search engine optimization fundamentals to improve your website's ranking.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1.5 hours</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Keyword Research Strategies</h3>
+                        <p>Discover how to find and target the right keywords for your content.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1 hour</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Content Marketing Essentials</h3>
+                        <p>Create valuable content that attracts and engages your target audience.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Intermediate</span>
+                            <span class="tutorial-duration">1.5 hours</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Social Media Marketing</h3>
+                        <p>Leverage social media platforms to promote your brand and engage with customers.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Intermediate</span>
+                            <span class="tutorial-duration">1.5 hours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Computer Basics & Productivity Category -->
+            <div id="computer-basics" class="page">
+                <a href="#" class="back-button" onclick="showHomePage()">← Back to Home</a>
+                <div class="category-header">
+                    <h1>Computer Basics & Productivity Tutorials</h1>
+                </div>
+                <div class="category-intro">
+                    <p>Master essential computer skills and productivity tools. Our tutorials cover file management, useful software, and techniques to make your computing experience more efficient.</p>
+                </div>
+                <div class="tutorials-list">
+                    <div class="tutorial-card">
+                        <h3>File Management Fundamentals</h3>
+                        <p>Learn to organize your files and folders effectively for easy access.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">45 min</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Computer Security Basics</h3>
+                        <p>Protect your computer with essential security practices and software.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1 hour</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Microsoft Office Essentials</h3>
+                        <p>Master the basics of Word, Excel, and PowerPoint for everyday tasks.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1.5 hours</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Google Workspace Productivity</h3>
+                        <p>Learn to use Google Docs, Sheets, and Drive for collaboration and productivity.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">1 hour</span>
+                        </div>
+                    </div>
+                    <div class="tutorial-card">
+                        <h3>Keyboard Shortcuts and Efficiency</h3>
+                        <p>Boost your productivity with essential keyboard shortcuts and workflow tips.</p>
+                        <div class="tutorial-meta">
+                            <span class="tutorial-difficulty">Beginner</span>
+                            <span class="tutorial-duration">45 min</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Page -->
+            <div id="contact" class="page">
+                <a href="#" class="back-button" onclick="showHomePage()">← Back to Home</a>
+                <div class="category-header">
+                    <h1>Contact Us</h1>
+                </div>
+                <div class="category-intro">
+                    <p>Have questions or suggestions? We'd love to hear from you! Reach out to our team and we'll get back to you as soon as possible.</p>
+                </div>
+                <div style="max-width: 600px; margin: 0 auto;">
+                    <form style="background: white; padding: 2rem; border-radius: 10px; box-shadow: var(--shadow);">
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-dark); font-weight: 500;">Your Name</label>
+                            <input type="text" style="width: 100%; padding: 0.75rem; border: 2px solid #E0E0E0; border-radius: 5px; font-size: 1rem;" required>
+                        </div>
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-dark); font-weight: 500;">Email Address</label>
+                            <input type="email" style="width: 100%; padding: 0.75rem; border: 2px solid #E0E0E0; border-radius: 5px; font-size: 1rem;" required>
+                        </div>
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-dark); font-weight: 500;">Message</label>
+                            <textarea style="width: 100%; padding: 0.75rem; border: 2px solid #E0E0E0; border-radius: 5px; font-size: 1rem; min-height: 120px; resize: vertical;" required></textarea>
+                        </div>
+                        <button type="submit" style="width: 100%; padding: 1rem; background: var(--primary-color); color: white; border: none; border-radius: 5px; font-size: 1rem; font-weight: bold; cursor: pointer;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 TechLearn Hub. All rights reserved. Empowering beginners to learn technology.</p>
+            <div class="social-links">
+                <a href="#">📘</a>
+                <a href="#">🐦</a>
+                <a href="#">📷</a>
+                <a href="#">💼</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Show homepage
+        function showHomePage() {
+            hideAllPages();
+            document.getElementById('homepage').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Show category page
+        function showCategoryPage(categoryId) {
+            hideAllPages();
+            document.getElementById(categoryId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Show contact page
+        function showContactPage() {
+            hideAllPages();
+            document.getElementById('contact').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Hide all pages
+        function hideAllPages() {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+        }
+
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+            } else {
+                header.style.boxShadow = 'var(--shadow)';
+            }
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                const navLinks = document.querySelector('.nav-links');
+                navLinks.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
